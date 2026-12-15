@@ -160,7 +160,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = public
-as $
+as $function$
 begin
   if auth.role() = 'authenticated' and (
     new.id is distinct from old.id
@@ -174,7 +174,7 @@ begin
   new.updated_at = now();
   return new;
 end;
-$;
+$function$;
 
 create trigger profiles_guard_security_fields
 before update on public.profiles
@@ -198,7 +198,7 @@ language sql
 stable
 security definer
 set search_path = public
-as $
+as $function$
   select public.has_permission('users.edit')
     and exists (
       select 1
@@ -206,7 +206,7 @@ as $
       where p.id = target_profile_id
         and p.department_id = public.current_department_id()
     );
-$;
+$function$;
 
 create policy "admins manage profile permissions" on public.profile_permissions
 for all to authenticated
