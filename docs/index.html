@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="iCall Project Management Department knowledge portal">
+<title>iCall | Project Management Hub</title>
+<style>
+:root{--navy:#10243a;--navy2:#183650;--blue:#2474c6;--cyan:#42b8c7;--ink:#17283b;--muted:#64748b;--line:#e5ebf1;--paper:#f4f7fb;--white:#fff;--gold:#eab85b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#dbe7f1;padding:28px 18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 30px}.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:white;font-weight:900;font-size:18px}.brand b{display:block;color:white;font-size:15px;letter-spacing:.04em}.brand small{color:#9eb3c6;font-size:11px}
+.nav-label{color:#829bb1;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.14em;padding:15px 12px 8px}.nav a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:#c4d3e0;font-size:13px;margin:3px 0}.nav a:hover,.nav a.active{background:#21425e;color:#fff}.ico{width:20px;text-align:center;font-size:16px}
+.aside-note{position:absolute;bottom:24px;left:25px;right:25px;border-top:1px solid #29445b;padding-top:16px;color:#8ea6ba;font-size:11px}
+main{min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 38px;position:sticky;top:0;z-index:4}.crumb{font-size:12px;color:var(--muted)}.topright{display:flex;align-items:center;gap:12px}.pill{font-size:11px;background:#eaf4fb;color:#23639c;padding:6px 10px;border-radius:30px;font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;background:#e5edf5;color:#31536e;display:grid;place-items:center;font-weight:800}
+.content{max-width:1240px;margin:auto;padding:34px 38px 70px}.hero{background:linear-gradient(115deg,#10243a 0%,#173c5b 65%,#1c6174 100%);border-radius:20px;padding:38px 42px;color:#fff;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff20;border-radius:50%;right:-60px;top:-125px;box-shadow:0 0 0 35px #ffffff09,0 0 0 75px #ffffff06}.eyebrow{font-size:11px;color:#8ed9df;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:12px 0;max-width:650px;letter-spacing:-.03em}.hero p{color:#c4d6e5;max-width:610px;margin:0 0 22px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:750;font-size:12px;cursor:pointer}.btn-light{background:#fff;color:#153650}.btn-outline{background:#ffffff12;color:#fff;border:1px solid #ffffff45}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:32px 0 15px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.02em}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.search{border:1px solid var(--line);background:white;border-radius:9px;padding:10px 13px;width:min(270px,100%);font:inherit;font-size:12px;outline:none}.search:focus{border-color:#78aeda;box-shadow:0 0 0 3px #2474c61a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}.stat,.card,.panel{background:#fff;border:1px solid var(--line);border-radius:14px}.stat{padding:16px 18px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:20px;margin-top:5px}.stat span{font-size:11px;color:#7b8da0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:19px;transition:.18s}.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px #1836500d;border-color:#cbd9e6}.card-top{display:flex;justify-content:space-between;align-items:center}.card-icon{width:38px;height:38px;border-radius:11px;background:#edf5fb;display:grid;place-items:center;font-size:18px}.tag{font-size:10px;color:#39719e;background:#eff6fb;border-radius:20px;padding:4px 8px;font-weight:700}.card h3{font-size:14px;margin:14px 0 5px}.card p{font-size:12px;color:var(--muted);margin:0;min-height:38px}.card .go{display:inline-block;margin-top:15px;color:#2474c6;font-weight:800;font-size:11px}
+.lower{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:28px}.panel{padding:20px}.panel h3{font-size:14px;margin:0 0 14px}.list{display:grid;gap:0}.list a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #eef2f6;font-size:12px}.list a span{color:var(--muted);font-size:11px;white-space:nowrap}.notice{background:#fff8e9;border:1px solid #f3e5c5;border-radius:12px;padding:15px;color:#765a23;font-size:12px}.footer{margin-top:36px;color:#8795a5;font-size:11px;text-align:center}
+.hidden{display:none!important}
+@media(max-width:950px){.shell{grid-template-columns:210px 1fr}.cards{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:25px 22px}}
+@media(max-width:680px){.shell{display:block}aside{position:relative;height:auto;padding:14px}.brand{padding:3px 6px 12px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.aside-note{display:none}.nav a{white-space:nowrap;padding:8px 10px}.topbar{height:54px;padding:0 17px}.content{padding:18px 14px 40px}.hero{padding:26px 22px}.cards{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.lower{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.search{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+ <div class="brand"><div class="mark">iC</div><div><b>iCall WORKSPACE</b><small>PROJECT MANAGEMENT</small></div></div>
+ <div class="nav-label">Workspace</div>
+ <nav class="nav">
+  <a class="active" href="#home"><span class="ico">⌂</span>Overview</a>
+  <a href="#projects"><span class="ico">▦</span>Projects</a>
+  <a href="#processes"><span class="ico">◫</span>Processes & Procedures</a>
+  <a href="#templates"><span class="ico">▤</span>Templates & Forms</a>
+  <a href="#training"><span class="ico">◇</span>Training & Knowledge</a>
+  <a href="#announcements"><span class="ico">◉</span>Announcements</a>
+ </nav>
+ <div class="aside-note">A central place for project delivery standards, tools and shared knowledge.<br><br>iCall · PM Department</div>
+</aside>
+<main>
+ <header class="topbar"><div class="crumb">iCall / <b>Project Management Hub</b></div><div class="topright"><span class="pill">DEPARTMENT PORTAL</span><div class="avatar">PM</div></div></header>
+ <div class="content">
+  <section class="hero" id="home"><div class="eyebrow">One team · One standard</div><h1>Project Management<br>Department Hub</h1><p>Your central workspace for project information, operating procedures, templates and team knowledge. Find what you need and keep delivery consistent.</p><div class="hero-actions"><a class="btn btn-light" href="#sections">Explore workspace&nbsp; →</a><a class="btn btn-outline" href="#announcements">Latest updates</a></div></section>
+  <div class="stats">
+   <div class="stat"><small>WORKSPACE</small><b>6 areas</b><span>Organized department resources</span></div>
+   <div class="stat"><small>FOCUS</small><b>Delivery</b><span>Consistent project execution</span></div>
+   <div class="stat"><small>REFERENCE</small><b>One hub</b><span>Shared standards and templates</span></div>
+   <div class="stat"><small>ACCESS</small><b>Open portal</b><span>Public link · no sign-in</span></div>
+  </div>
+  <div class="section-head" id="sections"><div><h2>Workspace areas</h2><p>Browse the main resources of the department.</p></div><input id="search" class="search" type="search" placeholder="Search sections..." aria-label="Search sections"></div>
+  <section class="cards" id="cards">
+   <a class="card" id="projects" data-search="projects project portfolio launch status owners milestones"><div class="card-top"><div class="card-icon">▦</div><span class="tag">DELIVERY</span></div><h3>Projects</h3><p>Project portfolio, launch snapshots, ownership and delivery status.</p><span class="go">Explore projects →</span></a>
+   <a class="card" id="processes" data-search="processes procedures sop workflow governance escalation"><div class="card-top"><div class="card-icon">◫</div><span class="tag">GOVERNANCE</span></div><h3>Processes & Procedures</h3><p>Standard workflows, project governance, escalation paths and controls.</p><span class="go">View procedures →</span></a>
+   <a class="card" id="templates" data-search="templates forms excel reports meeting minutes checklist"><div class="card-top"><div class="card-icon">▤</div><span class="tag">TOOLKIT</span></div><h3>Templates & Forms</h3><p>Reusable project documents, trackers, meeting notes and checklists.</p><span class="go">Open toolkit →</span></a>
+   <a class="card" id="training" data-search="training knowledge onboarding quality copc learning"><div class="card-top"><div class="card-icon">◇</div><span class="tag">ENABLEMENT</span></div><h3>Training & Knowledge Base</h3><p>Onboarding material, learning resources, quality standards and FAQs.</p><span class="go">Browse knowledge →</span></a>
+   <a class="card" id="announcements" data-search="announcements updates news notices"><div class="card-top"><div class="card-icon">◉</div><span class="tag">UPDATES</span></div><h3>Announcements</h3><p>Department notices, important changes and shared updates.</p><span class="go">Read updates →</span></a>
+   <a class="card" data-search="reporting kpi dashboard performance metrics"><div class="card-top"><div class="card-icon">▥</div><span class="tag">PERFORMANCE</span></div><h3>Reporting & KPIs</h3><p>Reporting standards, KPI definitions and performance review references.</p><span class="go">View reporting →</span></a>
+  </section>
+  <div class="lower">
+   <section class="panel"><h3>Quick access</h3><div class="list">
+    <a href="#projects">Project launch & readiness checklist <span>Projects</span></a>
+    <a href="#processes">Change management process <span>Procedures</span></a>
+    <a href="#templates">Meeting minutes template <span>Templates</span></a>
+    <a href="#training">New project onboarding guide <span>Knowledge</span></a>
+   </div></section>
+   <section class="panel"><h3>Portal notice</h3><div class="notice"><b>Starter version</b><br>This is the initial portal structure. Department documents, approved links and announcements can be added to each area after review.</div></section>
+  </div>
+  <div class="footer">iCall · Project Management Department · Knowledge & Delivery Workspace</div>
+ </div>
+</main>
+</div>
+<script>
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll('#cards .card').forEach(card=>{card.classList.toggle('hidden',!!q&&!((card.dataset.search||'')+' '+card.innerText).toLowerCase().includes(q));});});
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');}));
+</script>
+</body></html>
