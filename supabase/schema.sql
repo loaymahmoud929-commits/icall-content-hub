@@ -144,17 +144,74 @@ create policy "active users read own department" on public.departments
 for select to authenticated using (id = public.current_department_id());
 
 create policy "users read department profiles" on public.profiles
-for select to authenticated using (department_id = public.current_department_id() and public.has_permission('users.view') or id = auth.uid());
+for select to authenticated
+using (
+  id = auth.uid()
+  or (
+    department_id = public.current_department_id()
+    and public.has_permission('users.view')
+  )
+);
+
+-- Prevent authenticated clients from changing account ownership or privilege fields.
+-- Admin API operations use the service role and remain able to suspend/manage accounts.
+create or replace function public.guard_profile_security_fields()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $
+begin
+  if auth.role() = 'authenticated' and (
+    new.id is distinct from old.id
+    or new.department_id is distinct from old.department_id
+    or new.employee_id is distinct from old.employee_id
+    or new.status is distinct from old.status
+    or new.is_super_admin is distinct from old.is_super_admin
+  ) then
+    raise exception 'Protected profile fields can only be changed by the server administrator';
+  end if;
+  new.updated_at = now();
+  return new;
+end;
+$;
+
+create trigger profiles_guard_security_fields
+before update on public.profiles
+for each row execute function public.guard_profile_security_fields();
+
 create policy "admins update department profiles" on public.profiles
-for update to authenticated using (department_id = public.current_department_id() and public.has_permission('users.edit'))
+for update to authenticated
+using (
+  department_id = public.current_department_id()
+  and public.has_permission('users.edit')
+)
 with check (department_id = public.current_department_id());
 
 create policy "authenticated read permission catalog" on public.permissions
 for select to authenticated using (true);
+
+-- Use a SECURITY DEFINER helper to avoid recursive RLS evaluation on profiles.
+create or replace function public.can_manage_profile_permissions(target_profile_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select public.has_permission('users.edit')
+    and exists (
+      select 1
+      from public.profiles p
+      where p.id = target_profile_id
+        and p.department_id = public.current_department_id()
+    );
+$;
+
 create policy "admins manage profile permissions" on public.profile_permissions
 for all to authenticated
-using (exists(select 1 from public.profiles p where p.id = profile_id and p.department_id = public.current_department_id()) and public.has_permission('users.edit'))
-with check (exists(select 1 from public.profiles p where p.id = profile_id and p.department_id = public.current_department_id()) and public.has_permission('users.edit'));
+using (public.can_manage_profile_permissions(profile_id))
+with check (public.can_manage_profile_permissions(profile_id));
 
 create policy "read department documents" on public.documents
 for select to authenticated using (department_id = public.current_department_id() and public.has_permission('documents.view'));
