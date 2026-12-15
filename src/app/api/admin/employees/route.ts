@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     department_id: actor.department_id,
     employee_id: parsed.data.employeeId.trim(),
     full_name: parsed.data.fullName.trim(),
-    email: parsed.data.email || null,
+    email: parsed.data.email || authEmail,
     status: "active",
     is_super_admin: false
   });
