@@ -1,0 +1,2 @@
+export const siteConfig={name:process.env.NEXT_PUBLIC_SITE_NAME||"Content Hub",description:process.env.NEXT_PUBLIC_SITE_DESCRIPTION||"A flexible library for articles, guides, documents and media.",url:(process.env.NEXT_PUBLIC_SITE_URL||"http://localhost:3000").replace(/\/$/,""),locale:process.env.NEXT_PUBLIC_DEFAULT_LOCALE||"ar",direction:process.env.NEXT_PUBLIC_DEFAULT_DIRECTION||"rtl"} as const;
+export const absoluteUrl=(path:string)=>new URL(path,siteConfig.url).toString();
